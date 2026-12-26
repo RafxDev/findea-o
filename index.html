@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#17132d" />
+    <meta
+      name="description"
+      content="Una pequeña sorpresa de año nuevo, de otro mundo."
+    />
+    <title>Una carta de otro mundo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <main class="scene">
+      <div class="sky" aria-hidden="true">
+        <svg class="asteroid-belt" viewBox="0 0 700 360" role="presentation">
+          <defs>
+            <path id="belt-loop" d="M44 180a306 108 0 1 1 612 0 306 108 0 1 1-612 0" />
+            <path id="belt-top-track" d="M44 180Q350-36 656 180" />
+            <path id="belt-bottom-track" d="M44 180Q350 396 656 180" />
+            <g id="belt-artwork">
+              <ellipse class="asteroid-belt__outer-track" cx="350" cy="180" rx="322" ry="123" />
+              <ellipse class="asteroid-belt__track" cx="350" cy="180" rx="306" ry="108" />
+              <ellipse class="asteroid-belt__glimmer" cx="350" cy="180" rx="292" ry="96" />
+              <text class="asteroid-belt__words">
+                <textPath href="#belt-top-track" startOffset="0%">Lala · Lala ✦ Lala · Lala ✧ Lala · Lala ✦ Lala · Lala · Lala ✦ Lala</textPath>
+              </text>
+              <text class="asteroid-belt__words asteroid-belt__words--lower">
+                <textPath href="#belt-bottom-track" startOffset="0%">Lala · Lala ✧ Lala · Lala ✦ Lala · Lala ✧ Lala · Lala · Lala ✧ Lala</textPath>
+              </text>
+              <g class="asteroid-belt__movers">
+                <g>
+                  <circle r="8" fill="#F6D697" opacity=".17" />
+                  <circle r="3.5" fill="#FFE5B0" />
+                  <animateMotion dur="18s" repeatCount="indefinite">
+                    <mpath href="#belt-loop" />
+                  </animateMotion>
+                </g>
+                <path d="m0-5 3 5-3 5-3-5 3-5Z" fill="#DCC8F5">
+                  <animateMotion dur="18s" begin="-6s" repeatCount="indefinite" rotate="auto">
+                    <mpath href="#belt-loop" />
+                  </animateMotion>
+                </path>
+              </g>
+            </g>
+          </defs>
+          <g class="asteroid-belt__orbit asteroid-belt__orbit--horizontal-one"><use href="#belt-artwork" /></g>
+          <g class="asteroid-belt__orbit asteroid-belt__orbit--horizontal-two"><use href="#belt-artwork" /></g>
+          <g class="asteroid-belt__orbit asteroid-belt__orbit--vertical-one"><use href="#belt-artwork" /></g>
+          <g class="asteroid-belt__orbit asteroid-belt__orbit--vertical-two"><use href="#belt-artwork" /></g>
+        </svg>
+        <span class="moon"></span>
+        <span class="orbit orbit--one"></span>
+        <span class="orbit orbit--two"></span>
+        <span class="shooting-star"></span>
+        <span class="star star--one"></span>
+        <span class="star star--two"></span>
+        <span class="star star--three"></span>
+        <span class="star star--four"></span>
+        <span class="star star--five"></span>
+      </div>
+      <div class="aurora aurora--one" aria-hidden="true"></div>
+      <div class="aurora aurora--two" aria-hidden="true"></div>
+
+      <header class="topline">
+        <span class="topline__mark" aria-hidden="true">✳</span>
+        <span>correo intergaláctico</span>
+        <span class="topline__year">20<span>27</span></span>
+      </header>
+
+      <section class="wish" aria-labelledby="wish-title">
+        <p class="eyebrow"><span></span> una sorpresa para ti <span></span></p>
+        <h1 id="wish-title">Un deseo<br />entre <em>estrellas</em></h1>
+        <p class="intro">Hay algo especial esperando en esta galaxia.</p>
+
+        <div class="mail-stage" id="mail-stage">
+          <div class="constellation constellation--left" aria-hidden="true">✧</div>
+          <div class="constellation constellation--right" aria-hidden="true">✦</div>
+          <div class="beating-heart" aria-hidden="true">
+            <svg viewBox="0 0 48 48">
+              <path d="M24 42S6 30.7 6 18C6 8.2 14.8 3.5 24 14 33.2 3.5 42 8.2 42 18c0 12.7-18 24-18 24Z" />
+            </svg>
+          </div>
+
+          <div class="letter" id="letter" role="region" aria-label="Carta de Año Nuevo" tabindex="0" aria-hidden="true">
+            <div class="letter__progress" role="progressbar" aria-label="Progreso de lectura" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="0 % leído">
+              <span class="letter__progress-track" aria-hidden="true"></span>
+              <span class="letter__progress-fill" aria-hidden="true"></span>
+              <span class="letter__progress-star" aria-hidden="true">✦</span>
+            </div>
+            <div class="letter__inner">
+              <div class="letter__topline">
+                <span>PARA ALGUIEN ESPECIAL</span>
+                <span aria-hidden="true">✧</span>
+              </div>
+              <img
+                class="alien-cat"
+                src="assets/alien-cat.svg"
+                alt="Gato alienígena azul con orejas, gafas redondas, bigotes y moño rosa"
+              />
+              <p class="letter__salutation">Para ti,</p>
+              <h2 tabindex="-1">¡Feliz Año Nuevo!</h2>
+              <div class="letter__body">
+                <p class="letter__message">Quiero que sepas que, entre todas las cosas inesperadas que me ha dejado este año, y en general estos últimos años, tú has sido una de las más extraordinarias. Y resulta curioso, porque jamás habría imaginado encontrar a alguien como tú de una manera tan random, pero aquí estamos.</p>
+                <p class="letter__message">Eres una chica bastante extraña, y lo digo en el mejor sentido de la palabra. Diferente, peculiar, de esas personas que uno no encuentra dos veces. Hay algo en ti que parece no pertenecer del todo a este mundo, como si hubieras llegado de algún lugar lejano que ni los mapas señalan. Quizás por eso lo de aliencito nunca ha sido un apodo tan desacertado.</p>
+                <p class="letter__message">Hay algo en tus ojos que me resulta particularmente fascinante. Me recuerdan a aquellas estrellas antiguas que brillaron sobre tierras que hoy solo existen en las leyendas. Tus ojos y tus pestañas son como los vestigios de una estrella que alguna vez estalló en algún rincón del universo, dejando tras de sí un polvo celeste que terminó encontrando refugio en tu mirada. Y no sé si es su forma, su expresión o simplemente algo que no alcanzo a comprender, pero tienen una ternura que podría contemplar durante mucho tiempo.</p>
+                <p class="letter__message">Tu cabello es otra de esas cosas que nunca termino de descifrar, y quizás tampoco quiera hacerlo. Me gusta en todas sus formas, como si cada una tuviera su propio encanto. Y tus lentes... tienen algo que hace que tu mirada sea todavía más tuya. Hay ciertos detalles de ti que podría describir con bastante más entusiasmo del que debería admitir, pero algunos pensamientos prefiero dejarlos en silencio un poco más.</p>
+                <p class="letter__message">A veces me parece curioso cómo suceden estas cosas. Uno pasa tanto tiempo recorriendo sus propios días, sin esperar demasiado de lo que pueda encontrar, hasta que aparece alguien que, sin proponérselo, termina convirtiéndose en una parte bonita de esos dias. No hacen falta grandes acontecimientos ni historias extraordinarias, a veces basta una conversación, una ocurrencia o simplemente saber que esa persona está ahí.</p>
+                <p class="letter__message">Y si algo quisiera pedirle al año que comienza, sería que no se pierda esta pequeña coincidencia que nos ha traído hasta aquí. Me gustaría seguir hablando contigo, conocerte un poco más, descubrir tus pensamientos, tus historias extrañas, tus rarezas y todas esas pequeñas cosas que todavía desconozco. No sé si tú también quisieras lo mismo, ni qué lugar ocupan estas conversaciones para ti o que piensas de mi, pero sé que yo no quisiera que se quedaran solamente en lo que ya hemos compartido en este poco tiempo.</p>
+                <p class="letter__message">Hay sentimientos que todavía no sé muy bien cómo poner en palabras. Quizás porque decirlos los vuelve demasiado reales, o quizás porque aún no encuentro la manera adecuada de hacerlo, bueno si la encuentro pero el miedo es mayor. Por ahora, prefiero dejar que el tiempo nos cuente qué hay detrás de todo esto, sin apresurar el final de una historia que apenas comienza.</p>
+                <p class="letter__message">Me alegra haberte encontrado, incluso de la manera más inesperada. Y si algo he aprendido de estos últimos años, es que algunas de las cosas más bonitas llegan sin anunciarse, permanecen sin hacer demasiado ruido y, cuando uno se da cuenta, ya han dejado una huella difícil de ignorar.</p>
+                <p class="letter__message">Feliz año nuevo, pequeño aliencito, ahora me siento como cuando Sauron forjó el Anillo Único en los fuegos de Orodruin, depositó en él todo su poder, creando algo cuya belleza y misterio desafiaban al tiempo, en este caso pongo todos mis pensamientos, emociones y corazon. A veces pienso que, si alguien como Sauron, que estaba en oscuridad y dolor hubiese contemplado ojos y formas como tu antes de aquella forja, habría descubierto que existen cosas cuya belleza ni siquiera el fuego de un dios oscuro podría contener o elaborar, y que existe la belleza en todas sus formas y una razon de vivir y por la que dar todo</p>
+              </div>
+            </div>
+          </div>
+
+          <button
+            class="envelope"
+            id="open-letter"
+            type="button"
+            aria-label="Abrir la carta de año nuevo"
+            aria-expanded="false"
+            aria-controls="letter"
+          >
+            <span class="envelope__back"></span>
+            <span class="envelope__letter-hint"></span>
+            <span class="envelope__flap"></span>
+            <span class="envelope__front"></span>
+            <span class="envelope__seal" aria-hidden="true">
+              <span>✦</span>
+            </span>
+          </button>
+        </div>
+
+        <button class="open-prompt" id="open-prompt" type="button">
+          <span class="open-prompt__icon" aria-hidden="true">↓</span>
+          <span>Toca para abrir</span>
+        </button>
+        <p class="after-note" id="after-note" aria-live="polite">
+          Hecho con un poquito de magia cósmica
+          <span aria-hidden="true">✦</span>
+        </p>
+      </section>
+
+      <footer class="footer">
+        <span>hecho en esta galaxia, pensado para ti</span>
+        <span aria-hidden="true">☾</span>
+      </footer>
+    </main>
+  </body>
+</html>

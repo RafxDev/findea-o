@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 170" fill="none">
+  <defs>
+    <linearGradient id="fur" x1="48" x2="132" y1="38" y2="150" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#A5E5F1"/>
+      <stop offset=".48" stop-color="#70C3E2"/>
+      <stop offset="1" stop-color="#4385BF"/>
+    </linearGradient>
+    <linearGradient id="belly" x1="72" x2="111" y1="99" y2="148" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#B8EBF0"/>
+      <stop offset="1" stop-color="#83CBE0"/>
+    </linearGradient>
+    <linearGradient id="feelers" x1="73" x2="110" y1="17" y2="46" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#C8F1EE"/>
+      <stop offset="1" stop-color="#69C5DF"/>
+    </linearGradient>
+    <filter id="plush-shadow" width="1.6" height="1.8" x="-.3" y="-.3" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="3.5"/>
+    </filter>
+    <filter id="fabric" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="1.2" numOctaves="2" seed="8" result="grain"/>
+      <feColorMatrix in="grain" type="saturate" values="0" result="soft-grain"/>
+      <feComponentTransfer in="soft-grain" result="fabric-grain">
+        <feFuncA type="table" tableValues="0 .08"/>
+      </feComponentTransfer>
+      <feComposite in="fabric-grain" in2="SourceAlpha" operator="in" result="masked-grain"/>
+      <feBlend in="SourceGraphic" in2="masked-grain" mode="soft-light"/>
+    </filter>
+  </defs>
+
+  <ellipse cx="90" cy="158" fill="#315F88" opacity=".16" rx="43" ry="5" filter="url(#plush-shadow)"/>
+
+  <g filter="url(#fabric)">
+  <path d="M82 44 75 14m24 30 7-30" stroke="url(#feelers)" stroke-linecap="round" stroke-width="5"/>
+  <circle cx="75" cy="8.5" r="6.5" fill="#8AD6E6"/>
+  <circle cx="106" cy="8.5" r="6.5" fill="#8AD6E6"/>
+  <circle cx="73.5" cy="7" r="1.8" fill="#ECFFFF" opacity=".8"/>
+  <circle cx="104.5" cy="7" r="1.8" fill="#ECFFFF" opacity=".8"/>
+
+  <path d="M67 105c-10-6-18-5-27 0l-10 6c-6 4-6 10 0 14 9 6 21 4 37-5m46-15c10-6 18-5 27 0l10 6c6 4 6 10 0 14-9 6-21 4-37-5" fill="url(#fur)"/>
+  <path d="M34 116c-2 4 1 8 6 10m100-10c2 4-1 8-6 10" stroke="#C3F1F3" stroke-linecap="round" stroke-width="2" opacity=".56"/>
+
+  <path d="M70 132c-10 7-14 18-9 26 5 8 19 7 27-3l6-10m16-13c10 7 14 18 9 26-5 8-19 7-27-3l-6-10" fill="url(#fur)"/>
+  <path d="M65 151c6 4 13 2 19-4m38 4c-6 4-13 2-19-4" stroke="#C3F1F3" stroke-linecap="round" stroke-width="2.5" opacity=".56"/>
+  <path d="M60 105c0-11 13-17 30-17s30 6 30 17v27c0 13-13 20-30 20s-30-7-30-20v-27Z" fill="url(#fur)"/>
+  <path d="M70 111c5-4 12-6 20-6s15 2 20 6v18c0 8-8 12-20 12s-20-4-20-12v-18Z" fill="url(#belly)" opacity=".78"/>
+  <path d="M70 112c5-4 12-6 20-6s15 2 20 6" stroke="#D7F5F5" stroke-linecap="round" stroke-width="2" opacity=".76"/>
+
+  <path d="M43 72c-1-15-9-33-2-41 8-7 20 10 30 22l10 10c-14 1-26 4-38 9Zm94 0c1-15 9-33 2-41-8-7-20 10-30 22l-10 10c14 1 26 4 38 9Z" fill="url(#fur)"/>
+  <path d="M47 63c-1-11-6-23-1-26 5-3 15 11 21 19l7 8-27 5Zm86 0c1-11 6-23 1-26-5-3-15 11-21 19l-7 8 27 5Z" fill="#478CBF" opacity=".84"/>
+
+  <path d="M42 72c0-20 15-33 34-35l6-1c5-1 11-1 16 0l6 1c19 2 34 15 34 35v12c0 15-13 23-27 25-6 2-13 3-21 3s-15-1-21-3c-14-2-27-10-27-25V72Z" fill="url(#fur)"/>
+  <path d="M48 69c5-17 19-26 42-26s37 9 42 26c-7-4-14-6-22-6-10 0-15 4-20 4s-10-4-20-4c-8 0-15 2-22 6Z" fill="#DDF8F4" opacity=".3"/>
+  <path d="M61 49c-5-7-13-6-14 0-1 5 6 8 15 6m4-6c5-7 13-6 14 0 1 5-6 8-15 6" fill="#F4A8D0" stroke="#C96C9E" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.2"/>
+  <circle cx="63.5" cy="51" r="3.2" fill="#DB78AB"/>
+  <circle cx="62.5" cy="50" r=".9" fill="#FFE5F2"/>
+
+  <ellipse cx="65" cy="79" fill="#17202D" rx="10" ry="6"/>
+  <ellipse cx="115" cy="79" fill="#17202D" rx="10" ry="6"/>
+  <g stroke="#263747" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M51 78c0-9 5-15 14-15s14 6 14 15-5 15-14 15-14-6-14-15Zm50 0c0-9 5-15 14-15s14 6 14 15-5 15-14 15-14-6-14-15Z" stroke-width="2.2"/>
+    <path d="M79 76c7-5 15-5 22 0M51 72l-7-2m84 2 7-2" stroke-width="2"/>
+  </g>
+  <path d="M56 67c2-2 4-3 7-3m50 0c3 0 5 1 7 3" stroke="#D7F5F5" stroke-linecap="round" stroke-width="1" opacity=".9"/>
+  <path d="M49 92 38 89m11 8-13 1m13 4-11 3m94-13 11-3m-11 11 13 1m-13 4 11 3" stroke="#326C91" stroke-linecap="round" stroke-width="1.35"/>
+  <path d="m86 96 4-3 4 3-4 3-4-3Z" fill="#274E70"/>
+  <path d="M90 99v4m0 0c-2 3-5 3-7 1m7-1c2 3 5 3 7 1" stroke="#274E70" stroke-linecap="round" stroke-width="1.8"/>
+  <path d="M51 88c3 2 5 2 8 1m62-1c3 1 5 1 8-1" stroke="#BCEAF0" stroke-linecap="round" stroke-width="2" opacity=".76"/>
+  </g>
+</svg>
