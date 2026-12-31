@@ -21,6 +21,7 @@
   <body>
     <main class="scene">
       <div class="sky" aria-hidden="true">
+        <canvas class="warp-stars" aria-hidden="true"></canvas>
         <svg class="asteroid-belt" viewBox="0 0 700 360" role="presentation">
           <defs>
             <path id="belt-loop" d="M44 180a306 108 0 1 1 612 0 306 108 0 1 1-612 0" />
@@ -84,6 +85,13 @@
         <div class="mail-stage" id="mail-stage">
           <div class="constellation constellation--left" aria-hidden="true">✧</div>
           <div class="constellation constellation--right" aria-hidden="true">✦</div>
+          <div class="destination-letter" aria-hidden="true">
+            <svg viewBox="0 0 96 110">
+              <rect x="10" y="6" width="76" height="96" rx="8" />
+              <path class="destination-letter__fold" d="m11 28 37 29 37-29M12 96l27-29m45 29L57 67" />
+              <path class="destination-letter__star" d="m48 66 3.5 8.5L60 78l-8.5 3.5L48 90l-3.5-8.5L36 78l8.5-3.5L48 66Z" />
+            </svg>
+          </div>
           <div class="beating-heart" aria-hidden="true">
             <svg viewBox="0 0 48 48">
               <path d="M24 42S6 30.7 6 18C6 8.2 14.8 3.5 24 14 33.2 3.5 42 8.2 42 18c0 12.7-18 24-18 24Z" />
@@ -91,35 +99,90 @@
           </div>
 
           <div class="letter" id="letter" role="region" aria-label="Carta de Año Nuevo" tabindex="0" aria-hidden="true">
-            <div class="letter__progress" role="progressbar" aria-label="Progreso de lectura" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="0 % leído">
-              <span class="letter__progress-track" aria-hidden="true"></span>
-              <span class="letter__progress-fill" aria-hidden="true"></span>
-              <span class="letter__progress-star" aria-hidden="true">✦</span>
-            </div>
-            <div class="letter__inner">
-              <div class="letter__topline">
-                <span>PARA ALGUIEN ESPECIAL</span>
-                <span aria-hidden="true">✧</span>
+            <section class="letter__page letter__page--first" id="letter-page-one" aria-labelledby="letter-heading">
+              <div class="letter__progress" role="progressbar" aria-label="Progreso de lectura" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="0 % leído">
+                <span class="letter__progress-track" aria-hidden="true"></span>
+                <span class="letter__progress-fill" aria-hidden="true"></span>
+                <span class="letter__progress-star" aria-hidden="true">✦</span>
               </div>
-              <img
-                class="alien-cat"
-                src="assets/alien-cat.svg"
-                alt="Gato alienígena azul con orejas, gafas redondas, bigotes y moño rosa"
-              />
-              <p class="letter__salutation">Para ti,</p>
-              <h2 tabindex="-1">¡Feliz Año Nuevo!</h2>
-              <div class="letter__body">
-                <p class="letter__message">Quiero que sepas que, entre todas las cosas inesperadas que me ha dejado este año, y en general estos últimos años, tú has sido una de las más extraordinarias. Y resulta curioso, porque jamás habría imaginado encontrar a alguien como tú de una manera tan random, pero aquí estamos.</p>
-                <p class="letter__message">Eres una chica bastante extraña, y lo digo en el mejor sentido de la palabra. Diferente, peculiar, de esas personas que uno no encuentra dos veces. Hay algo en ti que parece no pertenecer del todo a este mundo, como si hubieras llegado de algún lugar lejano que ni los mapas señalan. Quizás por eso lo de aliencito nunca ha sido un apodo tan desacertado.</p>
-                <p class="letter__message">Hay algo en tus ojos que me resulta particularmente fascinante. Me recuerdan a aquellas estrellas antiguas que brillaron sobre tierras que hoy solo existen en las leyendas. Tus ojos y tus pestañas son como los vestigios de una estrella que alguna vez estalló en algún rincón del universo, dejando tras de sí un polvo celeste que terminó encontrando refugio en tu mirada. Y no sé si es su forma, su expresión o simplemente algo que no alcanzo a comprender, pero tienen una ternura que podría contemplar durante mucho tiempo.</p>
-                <p class="letter__message">Tu cabello es otra de esas cosas que nunca termino de descifrar, y quizás tampoco quiera hacerlo. Me gusta en todas sus formas, como si cada una tuviera su propio encanto. Y tus lentes... tienen algo que hace que tu mirada sea todavía más tuya. Hay ciertos detalles de ti que podría describir con bastante más entusiasmo del que debería admitir, pero algunos pensamientos prefiero dejarlos en silencio un poco más.</p>
-                <p class="letter__message">A veces me parece curioso cómo suceden estas cosas. Uno pasa tanto tiempo recorriendo sus propios días, sin esperar demasiado de lo que pueda encontrar, hasta que aparece alguien que, sin proponérselo, termina convirtiéndose en una parte bonita de esos dias. No hacen falta grandes acontecimientos ni historias extraordinarias, a veces basta una conversación, una ocurrencia o simplemente saber que esa persona está ahí.</p>
-                <p class="letter__message">Y si algo quisiera pedirle al año que comienza, sería que no se pierda esta pequeña coincidencia que nos ha traído hasta aquí. Me gustaría seguir hablando contigo, conocerte un poco más, descubrir tus pensamientos, tus historias extrañas, tus rarezas y todas esas pequeñas cosas que todavía desconozco. No sé si tú también quisieras lo mismo, ni qué lugar ocupan estas conversaciones para ti o que piensas de mi, pero sé que yo no quisiera que se quedaran solamente en lo que ya hemos compartido en este poco tiempo.</p>
-                <p class="letter__message">Hay sentimientos que todavía no sé muy bien cómo poner en palabras. Quizás porque decirlos los vuelve demasiado reales, o quizás porque aún no encuentro la manera adecuada de hacerlo, bueno si la encuentro pero el miedo es mayor. Por ahora, prefiero dejar que el tiempo nos cuente qué hay detrás de todo esto, sin apresurar el final de una historia que apenas comienza.</p>
-                <p class="letter__message">Me alegra haberte encontrado, incluso de la manera más inesperada. Y si algo he aprendido de estos últimos años, es que algunas de las cosas más bonitas llegan sin anunciarse, permanecen sin hacer demasiado ruido y, cuando uno se da cuenta, ya han dejado una huella difícil de ignorar.</p>
-                <p class="letter__message">Feliz año nuevo, pequeño aliencito, ahora me siento como cuando Sauron forjó el Anillo Único en los fuegos de Orodruin, depositó en él todo su poder, creando algo cuya belleza y misterio desafiaban al tiempo, en este caso pongo todos mis pensamientos, emociones y corazon. A veces pienso que, si alguien como Sauron, que estaba en oscuridad y dolor hubiese contemplado ojos y formas como tu antes de aquella forja, habría descubierto que existen cosas cuya belleza ni siquiera el fuego de un dios oscuro podría contener o elaborar, y que existe la belleza en todas sus formas y una razon de vivir y por la que dar todo</p>
+              <div class="letter__inner">
+                <div class="letter__topline">
+                  <span>PARA ALGUIEN ESPECIAL</span>
+                  <span aria-hidden="true">✧</span>
+                </div>
+                <img
+                  class="alien-cat"
+                  src="assets/alien-cat.svg"
+                  alt="Gato alienígena azul con orejas, gafas redondas, bigotes y moño rosa"
+                />
+                <p class="letter__salutation">Para ti,</p>
+                <h2 id="letter-heading" tabindex="-1">¡Feliz Año Nuevo!</h2>
+                <div class="letter__body">
+                  <p class="letter__message">Quiero que sepas que, entre todas las cosas inesperadas que me ha dejado este año, y en general estos últimos años, tú has sido una de las más extraordinarias. Y resulta curioso, porque jamás habría imaginado encontrar a alguien como tú de una manera tan random, pero aquí estamos.</p>
+                  <p class="letter__message">Eres una chica bastante extraña, y lo digo en el mejor sentido de la palabra. Diferente, peculiar, de esas personas que uno no encuentra dos veces. Hay algo en ti que parece no pertenecer del todo a este mundo, como si hubieras llegado de algún lugar lejano que ni los mapas señalan. Quizás por eso lo de aliencito nunca ha sido un apodo tan desacertado.</p>
+                  <p class="letter__message">Hay algo en tus ojos que me resulta particularmente fascinante. Me recuerdan a aquellas estrellas antiguas que brillaron sobre tierras que hoy solo existen en las leyendas. Tus ojos y tus pestañas son como los vestigios de una estrella que alguna vez estalló en algún rincón del universo, dejando tras de sí un polvo celeste que terminó encontrando refugio en tu mirada. Y no sé si es su forma, su expresión o simplemente algo que no alcanzo a comprender, pero tienen una ternura que podría contemplar durante mucho tiempo.</p>
+                  <p class="letter__message">Tu cabello es otra de esas cosas que nunca termino de descifrar, y quizás tampoco quiera hacerlo. Me gusta en todas sus formas, como si cada una tuviera su propio encanto. Y tus lentes... tienen algo que hace que tu mirada sea todavía más tuya. Hay ciertos detalles de ti que podría describir con bastante más entusiasmo del que debería admitir, pero algunos pensamientos prefiero dejarlos en silencio un poco más.</p>
+                  <p class="letter__message">A veces me parece curioso cómo suceden estas cosas. Uno pasa tanto tiempo recorriendo sus propios días, sin esperar demasiado de lo que pueda encontrar, hasta que aparece alguien que, sin proponérselo, termina convirtiéndose en una parte bonita de esos dias. No hacen falta grandes acontecimientos ni historias extraordinarias, a veces basta una conversación, una ocurrencia o simplemente saber que esa persona está ahí.</p>
+                  <p class="letter__message">Y si algo quisiera pedirle al año que comienza, sería que no se pierda esta pequeña coincidencia que nos ha traído hasta aquí. Me gustaría seguir hablando contigo, conocerte un poco más, descubrir tus pensamientos, tus historias extrañas, tus rarezas y todas esas pequeñas cosas que todavía desconozco. No sé si tú también quisieras lo mismo, ni qué lugar ocupan estas conversaciones para ti o que piensas de mi, pero sé que yo no quisiera que se quedaran solamente en lo que ya hemos compartido en este poco tiempo.</p>
+                  <p class="letter__message">Hay sentimientos que todavía no sé muy bien cómo poner en palabras. Quizás porque decirlos los vuelve demasiado reales, o quizás porque aún no encuentro la manera adecuada de hacerlo, bueno si la encuentro pero el miedo es mayor. Por ahora, prefiero dejar que el tiempo nos cuente qué hay detrás de todo esto, sin apresurar el final de una historia que apenas comienza.</p>
+                  <p class="letter__message">Me alegra haberte encontrado, incluso de la manera más inesperada. Y si algo he aprendido de estos últimos años, es que algunas de las cosas más bonitas llegan sin anunciarse, permanecen sin hacer demasiado ruido y, cuando uno se da cuenta, ya han dejado una huella difícil de ignorar.</p>
+                  <p class="letter__message">Feliz año nuevo, pequeño aliencito, ahora me siento como cuando Sauron forjó el Anillo Único en los fuegos de Orodruin, depositó en él todo su poder, creando algo cuya belleza y misterio desafiaban al tiempo, en este caso pongo todos mis pensamientos, emociones y corazon. A veces pienso que, si alguien como Sauron, que estaba en oscuridad y dolor hubiese contemplado ojos y formas como tu antes de aquella forja, habría descubierto que existen cosas cuya belleza ni siquiera el fuego de un dios oscuro podría contener o elaborar, y que existe la belleza en todas sus formas y una razon de vivir y por la que dar todo</p>
+                </div>
+                <button class="letter__action letter__continue" id="continue-letter" type="button">
+                  <span>Cerrar carta y continuar</span>
+                  <span aria-hidden="true">✦</span>
+                </button>
               </div>
-            </div>
+            </section>
+
+            <section class="letter__page letter__page--epilogue" id="letter-page-two" aria-labelledby="epilogue-heading" aria-hidden="true" hidden inert>
+              <p class="epilogue__eyebrow">una última página</p>
+              <svg class="epilogue__sigil" viewBox="0 0 280 240" role="img" aria-labelledby="sigil-title sigil-description">
+                <title id="sigil-title">Sello astral de fuego y oro</title>
+                <desc id="sigil-description">Un ojo fantástico original rodeado por un aro dorado con una inscripción personal y Lala.</desc>
+                <defs>
+                  <linearGradient id="sigil-gold" x1="40" x2="237" y1="42" y2="211" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#FFF0B8" />
+                    <stop offset=".25" stop-color="#B98235" />
+                    <stop offset=".5" stop-color="#FFE6A0" />
+                    <stop offset=".76" stop-color="#8A5A35" />
+                    <stop offset="1" stop-color="#F3D587" />
+                  </linearGradient>
+                  <radialGradient id="sigil-flare">
+                    <stop stop-color="#FFCB66" stop-opacity=".78" />
+                    <stop offset=".45" stop-color="#E55C35" stop-opacity=".22" />
+                    <stop offset="1" stop-color="#E55C35" stop-opacity="0" />
+                  </radialGradient>
+                  <path id="sigil-inscription-track" d="M140 11a117 117 0 1 1-.01 0" />
+                </defs>
+                <circle cx="140" cy="128" r="107" fill="none" stroke="#68462f" stroke-width="13" />
+                <circle cx="140" cy="128" r="107" fill="none" stroke="url(#sigil-gold)" stroke-width="8" />
+                <circle cx="140" cy="128" r="96" fill="none" stroke="#F7D992" stroke-opacity=".66" stroke-width="1.5" />
+                <text fill="#9A5536" font-family="Georgia, serif" font-size="10" letter-spacing="2.2" textLength="680" lengthAdjust="spacingAndGlyphs">
+                  <textPath href="#sigil-inscription-track">✦ LALA · Ash nazg thrakatu zu-ishi · LALA · Ash nazg thrakatu zu-ishi ✦</textPath>
+                </text>
+                <circle cx="140" cy="128" r="49" fill="url(#sigil-flare)" />
+                <path d="M92 127c17-22 34-29 48-29s31 7 48 29c-17 22-34 29-48 29s-31-7-48-29Z" fill="#44233d" stroke="#D87843" stroke-width="3" />
+                <path d="M101 124c12-11 25-17 39-17s27 6 39 17" fill="none" stroke="#F4A44C" stroke-linecap="round" stroke-width="5" />
+                <path d="M101 130c12 11 25 17 39 17s27-6 39-17" fill="none" stroke="#E86C3C" stroke-linecap="round" stroke-width="4" />
+                <ellipse cx="140" cy="128" rx="18" ry="20" fill="#E9B75D" stroke="#FFE7A1" stroke-width="2" />
+                <path d="m140 112 5 16-5 16-5-16 5-16Z" fill="#321d35" />
+                <path d="M126 98c2-10 9-14 10-25 8 8 9 17 4 25m12 0c-1-7 4-12 9-17 1 9-1 15-6 20" fill="none" stroke="#E87943" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" />
+                <path d="m68 69 3 7 7 3-7 3-3 7-3-7-7-3 7-3 3-7Zm144 108 2.5 5.5 5.5 2.5-5.5 2.5-2.5 5.5-2.5-5.5-5.5-2.5 5.5-2.5 2.5-5.5Z" fill="#F4CF83" />
+                <path d="M61 130h11m137 0h10" stroke="#E6C27D" stroke-linecap="round" stroke-opacity=".7" stroke-width="1.5" />
+                <circle cx="140" cy="21" r="3" fill="#FFF0B8" />
+                <circle cx="140" cy="235" r="3" fill="#FFF0B8" />
+              </svg>
+              <h2 class="epilogue__heading" id="epilogue-heading" tabindex="-1">Para ti, con todo mi cariño</h2>
+              <p class="epilogue__intro">Ahora que te conozco, comprendo y siento este verso del libro <em>Beren y Lúthien</em>:</p>
+              <blockquote class="epilogue__quote">
+                “He encontrado aquí lo que en verdad no buscaba, pero que ahora quiero tener para siempre, Porque ella está por encima de la plata y el oro, y ninguna joya se le iguala”
+              </blockquote>
+              <div class="letter__actions">
+                <button class="letter__action letter__back" id="back-to-letter" type="button">Volver a la carta</button>
+                <button class="letter__action letter__close" id="close-letter" type="button">Cerrar carta</button>
+              </div>
+            </section>
           </div>
 
           <button
